@@ -1,0 +1,88 @@
+/* ============================================
+   MEET CALYPSO
+============================================ */
+.meet-calypso {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+  text-align: center;
+}
+.meet-calypso-title {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: var(--color-text);
+  max-width: 800px;
+  margin: 0 auto 20px;
+}
+.meet-calypso-title span { color: var(--color-accent); }
+.meet-calypso-sub {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto 56px;
+  line-height: 1.7;
+}
+.meet-calypso-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.calypso-avatar {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5C518 0%, #D4A800 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: #09090B;
+  box-shadow: 0 0 0 8px rgba(245,197,24,0.08), 0 0 32px rgba(245,197,24,0.12);
+}
+.calypso-name { font-size: 22px; font-weight: 700; color: var(--color-text); }
+.calypso-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: -12px;
+}
+.calypso-status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  animation: pulse 2s ease-in-out infinite;
+}
+.calypso-mini-stats {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid var(--color-border-soft);
+  padding-top: 20px;
+  width: 100%;
+  justify-content: center;
+}
+.calypso-mini-stat { text-align: center; }
+.calypso-mini-stat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -0.5px;
+}
+.calypso-mini-stat span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  display: block;
+}

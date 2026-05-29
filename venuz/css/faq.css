@@ -1,0 +1,56 @@
+/* ============================================
+   FAQ — Accordion
+============================================ */
+#faq { padding: var(--section-gap) 0; }
+
+.faq-list {
+  max-width: 760px;
+  margin: 48px auto 0;
+}
+.faq-item { border-bottom: 1px solid var(--color-border-soft); }
+.faq-item:first-child { border-top: 1px solid var(--color-border-soft); }
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--font);
+  transition: color 0.2s;
+}
+.faq-question.open { color: var(--color-accent); }
+
+.faq-chevron {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  color: var(--color-text-muted);
+  transition: transform 0.25s, color 0.2s;
+}
+.faq-question.open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--color-accent);
+}
+
+/* Accordion body — JS toggles .open */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-answer.open { max-height: 400px; }
+
+.faq-answer-inner {
+  padding-bottom: 20px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}

@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venuz, Full AI Chatting for OnlyFans Agencies</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS, cargar en este orden -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <style id="hero-loop-inline">
+/* ============================================
+   HERO CHAT LOOP, redesigned
+============================================ */
+.hero-visual-inner {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  display: block;
+  position: relative;
+}
+.chat-loop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #0D0D10 0%, #111113 100%);
+}
+.chat-loop-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background: rgba(9, 9, 11, 0.75);
+  flex-shrink: 0;
+}
+.chat-loop-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2E2E40 0%, #1E1E2E 100%);
+  border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.55);
+}
+.chat-loop-info { display: flex; flex-direction: column; }
+.chat-loop-name  { font-size: 13px; font-weight: 600; color: var(--color-text); line-height: 1.2; }
+.chat-loop-online{ font-size: 11px; color: #22C55E; line-height: 1.2; }
+.chat-loop-badge {
+  margin-left: auto;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+  color: var(--color-accent);
+  background: rgba(245,197,24,0.08);
+  border: 1px solid rgba(245,197,24,0.22);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+/* Body */
+.chat-loop-body {
+  flex: 1;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+/* Animated items */
+.cl-item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.cl-item.show { opacity: 1; transform: translateY(0); }
+.cl-item.hide {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+/* Chat messages */
+.chat-msg { display: flex; flex-direction: column; max-width: 70%; }
+.chat-msg-fan { align-self: flex-start; }
+.chat-msg-ai  { align-self: flex-end; }
+.msg-bubble {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.msg-bubble-fan {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 4px;
+}
+.msg-bubble-ai {
+  background: rgba(245,197,24,0.10);
+  border: 1px solid rgba(245,197,24,0.18);
+  border-bottom-right-radius: 4px;
+}
+.msg-meta {
+  font-size: 10px;
+  color: var(--color-text-dim);
+  margin-top: 4px;
+  padding: 0 3px;
+}
+.chat-msg-ai .msg-meta { text-align: right; }
+/* System message */
+.chat-system-msg { align-self: center; }
+.chat-system-text {
+  font-size: 11px; color: var(--color-text-dim);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 20px;
+  padding: 4px 12px;
+  display: inline-block;
+}
+/* AI Reasoning block */
+.reasoning-block {
+  background: rgba(245,197,24,0.04);
+  border: 1px solid rgba(245,197,24,0.15);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+}
+.reasoning-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 5px;
+}
+.reasoning-dot-pulse {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: rpulse 1.5s ease-in-out infinite;
+}
+.reasoning-text { font-size: 11.5px; color: var(--color-text-muted); line-height: 1.45; }
+@keyframes rpulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+/* ---- Fixes herencia text-align:center de .hero ---- */
+.chat-loop, .chat-loop-body, .chat-msg,
+.msg-bubble, .msg-meta, .reasoning-block { text-align: left; }
+.chat-msg-ai .msg-meta { text-align: right; }
+/* Burbuja fan, visible sobre fondo oscuro */
+.msg-bubble-fan {
+  background: #1C1C23 !important;
+  border-color: rgba(255,255,255,0.12) !important;
+}
+.chat-msg { width: fit-content; }
+
+  
+/* ---- PPV card ---- */
+.ppv-wrap { align-self: flex-end; width: min(400px, 68%); }
+.ppv-card {
+  border-radius: 14px;
+  border-bottom-right-radius: 4px;
+  overflow: hidden;
+  border: 1.5px solid rgba(239,68,68,0.70);
+  background: #0f0f12;
+  transition: border-color 0.55s ease, box-shadow 0.55s ease;
+}
+.ppv-card.purchased {
+  border-color: rgba(34,197,94,0.72);
+  box-shadow: 0 0 16px rgba(34,197,94,0.13);
+}
+.ppv-media {
+  aspect-ratio: 16/7;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ppv-media-blur {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #2a1535 0%, #180d25 55%, #0d1020 100%);
+  filter: blur(6px);
+  transform: scale(1.1);
+}
+.ppv-lock {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 7px;
+}
+.ppv-lock-icon {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+.ppv-price-badge {
+  font-size: 12px; font-weight: 700;
+  color: #EF4444;
+  background: rgba(239,68,68,0.10);
+  border: 1px solid rgba(239,68,68,0.28);
+  border-radius: 20px;
+  padding: 2px 11px;
+  transition: color 0.55s, background 0.55s, border-color 0.55s;
+}
+.ppv-card.purchased .ppv-price-badge {
+  color: #22C55E;
+  background: rgba(34,197,94,0.10);
+  border-color: rgba(34,197,94,0.30);
+}
+.ppv-footer {
+  padding: 7px 11px;
+  background: rgba(245,197,24,0.04);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.ppv-caption { font-size: 11px; color: var(--color-text-muted); line-height: 1.35; flex: 1; }
+.ppv-action {
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+  color: #EF4444; transition: color 0.55s;
+  flex-shrink: 0; width: 52px; text-align: right;
+}
+.ppv-card.purchased .ppv-action { color: #22C55E; }
+.ppv-meta { font-size: 10px; color: var(--color-text-dim); margin-top: 4px; padding: 0 3px; text-align: right; }
+
+/* ---- Speed button ---- */
+.speed-btn {
+  margin-left: 8px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--color-bg-card, #111113);
+  background: var(--color-accent, #F5C518);
+  border: none; border-radius: 20px;
+  padding: 3px 9px;
+  cursor: pointer;
+  line-height: 1;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+.speed-btn:hover { opacity: 0.85; }
+
+/* ---- Toast notification ---- */
+.ppv-toast {
+  position: absolute;
+  top: 50px; right: 10px;
+  background: rgba(9,9,11,0.93);
+  border: 1px solid rgba(34,197,94,0.42);
+  border-radius: 10px;
+  padding: 8px 13px;
+  display: flex; align-items: center; gap: 9px;
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.93);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+.ppv-toast.show  { opacity: 1; transform: translateY(0) scale(1); }
+.ppv-toast.hide  { opacity: 0; transform: translateY(-6px) scale(0.95); transition: opacity 0.3s ease, transform 0.3s ease; }
+.toast-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(34,197,94,0.15);
+  border: 1px solid rgba(34,197,94,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+}
+.toast-body { display: flex; flex-direction: column; line-height: 1.25; }
+.toast-label { font-size: 9px; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.6px; }
+.toast-amount { font-size: 15px; font-weight: 700; color: #22C55E; }
+
+/* ---- Chat body scrollable from top ---- */
+.chat-loop-body {
+  justify-content: flex-start !important;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+}
+.chat-loop-body::-webkit-scrollbar { display: none; }
+.chat-loop-body { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+  <link rel="stylesheet" href="css/hero-loop.css" />
+  <link rel="stylesheet" href="css/stats.css" />
+  <link rel="stylesheet" href="css/pain-points.css" />
+  <link rel="stylesheet" href="css/meet-calypso.css" />
+  <link rel="stylesheet" href="css/features.css" />
+  <link rel="stylesheet" href="css/plus-basics.css" />
+  <link rel="stylesheet" href="css/vs.css" />
+  <link rel="stylesheet" href="css/comparison.css" />
+  <link rel="stylesheet" href="css/pricing.css" />
+  <link rel="stylesheet" href="css/social-proof.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+  <link rel="stylesheet" href="css/knowledge-hub.css" />
+  <link rel="stylesheet" href="css/cta-footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============================================
+       NAVBAR
+  ============================================ -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 2L14 6V10L8 14L2 10V6L8 2Z" fill="#09090B"/>
+          </svg>
+        </div>
+        <span class="navbar-logo-name">Venu<span style="color:#C9961A; font-size:1.2em; line-height:1;">z</span></span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="navbar-right">
+        <div class="lang-selector" id="lang-selector">
+          <button class="lang-btn" id="lang-btn" aria-expanded="false">
+            <span class="lang-flag">🇪🇸</span>
+            <span class="lang-code">Español</span>
+            <span class="lang-caret">▼</span>
+          </button>
+          <div class="lang-dropdown" role="listbox">
+            <div class="lang-option active" data-lang="es" data-flag="🇪🇸" data-code="Español" role="option">
+              <span class="lang-flag">🇪🇸</span> Español
+            </div>
+            <div class="lang-option" data-lang="en" data-flag="🇺🇸" data-code="English" role="option">
+              <span class="lang-flag">🇺🇸</span> English
+            </div>
+          </div>
+        </div>
+        <a href="https://app.venuz.ai" class="navbar-login">Log In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero">
+    <div class="hero-spotlight hero-spotlight-left" aria-hidden="true"></div>
+    <div class="hero-spotlight hero-spotlight-right" aria-hidden="true"></div>
+    <div class="container">
+      <span class="hero-eyebrow">Full AI Chatting for OnlyFans Agencies</span>
+      <h1 class="hero-title">
+        The AI that outsells<br/>
+        <span>your chatter team</span>
+      </h1>
+      <p class="hero-subtitle">
+        Venuz runs on every account you connect, closing more sales with zero operational overhead. Meet Calypso, your new 24/7 revenue driver.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#" class="btn-hero">
+          Request Access
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8.5 3.5L13 8L8.5 12.5" stroke="#09090B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#features" class="btn-secondary">See how it works</a>
+      </div>
+      <!-- Chat loop animado, Calypso en acción -->
+      <div class="hero-visual">
+        <div class="hero-visual-inner">
+          <div class="chat-loop">
+            <!-- Toast de compra -->
+            <div class="ppv-toast" id="ppv-toast">
+              <div class="toast-icon">✓</div>
+              <div class="toast-body">
+                <span class="toast-label">PPV Desbloqueado</span>
+                <span class="toast-amount" id="toast-amount">$9</span>
+              </div>
+            </div>
+            <div class="chat-loop-header">
+              <div class="chat-loop-avatar">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M1.5 12.5c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="chat-loop-info">
+                <span class="chat-loop-name" id="loop-fan-name">@tee</span>
+                <span class="chat-loop-online">● Online</span>
+              </div>
+              <span class="chat-loop-badge" id="loop-badge">time_waster</span>
+              <button class="speed-btn" id="loop-speed-btn">x1</button>
+            </div>
+            <div class="chat-loop-body" id="loop-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STATS COUNTER BAR
+  ============================================ -->
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-messages">0</span>
+        <span class="stat-label">Messages sent by Calypso</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-revenue">$0</span>
+        <span class="stat-label">Sold by Calypso</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">+30–300%</span>
+        <span class="stat-label">Revenue growth per agency</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Of agencies saw growth</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       PAIN POINTS  (#solution)
+  ============================================ -->
+  <section id="solution">
+    <div class="container">
+      <div class="pain-points-grid">
+
+        <div class="pain-list">
+          <span class="section-eyebrow">The problem</span>
+          <h2 class="section-title" style="margin-bottom:32px;">Running a chatter team is your biggest cost.<br/>And your biggest headache.</h2>
+          <div class="pain-item">
+            <div class="pain-number">1</div>
+            <p class="pain-text"><strong>You pay 15–25% of your revenue</strong> to your chatting team. Before management overhead.</p>
+          </div>
+          <div class="pain-item">
+            <div class="pain-number">2</div>
+            <p class="pain-text"><strong>Quality is inconsistent</strong>, good day vs. bad day, star chatter vs. mediocre replacement. Your revenue fluctuates with their mood.</p>
+          </div>
+          <div class="pain-item">
+            <div class="pain-number">3</div>
+            <p class="pain-text"><strong>3 shifts a day, 7 days a week.</strong> Sick days, vacations, no-shows, last-minute replacements. You're the backstop.</p>
+          </div>
+          <div class="pain-item">
+            <div class="pain-number">4</div>
+            <p class="pain-text"><strong>Never-ending HR loop:</strong> recruit, interview, 2–3 weeks of training, coaching, QA, repeat.</p>
+          </div>
+        </div>
+
+        <div class="pain-stat-card">
+          <span class="pain-stat-big">15–25%</span>
+          <p class="pain-stat-headline">Of every dollar you make goes directly to your chatting team.</p>
+          <p class="pain-stat-sub">That's before management time, training costs, quality inconsistency, and the accounts lost because a chatter had an off day.</p>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MEET CALYPSO
+  ============================================ -->
+  <section class="meet-calypso">
+    <div class="container">
+      <h2 class="meet-calypso-title">Meet <span>Calypso</span>, the AI that replaces your chatting team.</h2>
+      <p class="meet-calypso-sub">Not a script. Not a bot. An AI that reads context, handles objections, and sells, 24 hours a day, on every account you connect.</p>
+      <div class="meet-calypso-card">
+        <div class="calypso-avatar">C</div>
+        <div class="calypso-name">Calypso by Venuz</div>
+        <div class="calypso-status">
+          <div class="calypso-status-dot"></div>
+          Active on 105+ accounts right now
+        </div>
+        <div class="calypso-mini-stats">
+          <div class="calypso-mini-stat"><strong>+30%</strong><span>Unlock rate</span></div>
+          <div class="calypso-mini-stat"><strong>~35s</strong><span>Avg. response time</span></div>
+          <div class="calypso-mini-stat"><strong>24/7</strong><span>Zero downtime</span></div>
+          <div class="calypso-mini-stat"><strong>Day 1</strong><span>Time to results</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURES, 6 Immersive Scenes  (#features)
+  ============================================ -->
+  <section id="features">
+    <div class="container">
+
+      <div class="features-intro">
+        <span class="section-eyebrow">How Calypso chats</span>
+        <h2 class="section-title">Not AI features. AI craft.</h2>
+        <p class="section-desc">Calypso doesn't run scripts. Here's what it actually does inside a conversation.</p>
+      </div>
+
+      <!-- ---- Feature 1: AI Reasoning ---- -->
+      <div class="feature-scene" data-scene="1">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 01</span>
+          <h3 class="feature-title">AI Reasoning</h3>
+          <p class="feature-headline">Read every decision Calypso makes. Out loud.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span>See exactly why Calypso sent each message, reasoning visible in real time</li>
+            <li><span class="feature-bullet-dot"></span>See how Calypso priced every PPV, and why that fan, that amount, that moment</li>
+            <li><span class="feature-bullet-dot"></span>Transparency no human chatter can offer. Every decision logged. Forever.</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="chat-mockup">
+            <div class="chat-header">
+              <div class="chat-avatar">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M1.5 12.5c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="chat-header-name">@Anonymous 1</span>
+                <span class="chat-header-status">● Active</span>
+              </div>
+              <div class="chat-reasoning-badge"><div class="reasoning-dot"></div>Reasoning ON</div>
+            </div>
+            <div class="chat-body">
+
+              <!-- CAPA 1: Chat normal -->
+              <div class="f1-chat" id="feat1-chat">
+                <div class="chat-bubble fan" id="feat1-fan">
+                  <div class="chat-bubble-sender">Fan</div>
+                  <div class="chat-bubble-text">Got anything good for me tonight? 👀</div>
+                </div>
+                <div class="chat-reasoning-row" id="feat1-trigger">
+                  <span class="chat-reasoning-icon">⚡</span>
+                  <span class="chat-reasoning-text"><strong>AI Reasoning</strong> &nbsp;Analyzing...</span>
+                </div>
+                <div class="chat-bubble ai" id="feat1-calypso">
+                  <div class="chat-bubble-sender">Calypso</div>
+                  <div class="chat-bubble-text">You have no idea what I've been saving... $14 and it's all yours 🔥</div>
+                </div>
+              </div>
+
+              <!-- CAPA 2: Reasoning (ocupa toda la ventana) -->
+              <div class="f1-reasoning" id="feat1-reasoning">
+                <div class="f1-r-header">
+                  <span class="f1-r-icon">⚡</span>
+                  <span class="f1-r-title">AI Reasoning</span>
+                  <span class="f1-r-status" id="feat1-r-status">Analyzing...</span>
+                </div>
+                <div class="reb-section" id="feat1-rs1">
+                  <div class="reb-section-title">Fan profile</div>
+                  <div class="reb-row"><span>Total spent</span><strong>$64</strong></div>
+                  <div class="reb-row"><span>Sessions</span><strong>2</strong></div>
+                  <div class="reb-row"><span>PPV open rate</span><strong>High</strong></div>
+                </div>
+                <div class="reb-section" id="feat1-rs2">
+                  <div class="reb-section-title">Mood signal</div>
+                  <div class="reb-row"><span>Tone detected</span><strong>Playful</strong></div>
+                  <div class="reb-row"><span>Engagement</span><strong>High</strong></div>
+                  <div class="reb-row"><span>Last message</span><strong>"Got anything for me tonight?"</strong></div>
+                </div>
+                <div class="reb-section" id="feat1-rs3">
+                  <div class="reb-section-title">PPV decision</div>
+                  <div class="reb-row"><span>Price selected</span><strong style="color:var(--color-accent)">$14</strong></div>
+                  <div class="reb-row"><span>Tone</span><strong>Direct + playful</strong></div>
+                  <div class="reb-row"><span>Reason</span><strong>High opener, 2 sessions</strong></div>
+                </div>
+                <div class="reb-message" id="feat1-r-msg">
+                  <div class="reb-message-label">Message ready →</div>
+                  <div class="reb-message-text">"You have no idea what I've been saving... $14 and it's all yours 🔥"</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- Feature 2: Objection Handling ---- -->
+      <div class="feature-scene reverse" data-scene="2">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 02</span>
+          <h3 class="feature-title">Objection Handling</h3>
+          <p class="feature-headline">When your fan hesitates, Calypso pushes back. Smart. Not pushy.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span>Reframes objections without discounting or giving content away for free</li>
+            <li><span class="feature-bullet-dot"></span>Holds the model's voice across multiple rounds of resistance</li>
+            <li><span class="feature-bullet-dot"></span>Turns "no" into "well, maybe", without sounding desperate</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="chat-mockup">
+            <div class="chat-header">
+              <div class="chat-avatar">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M1.5 12.5c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="chat-header-name">@Anonymous 2</span>
+                <span class="chat-header-status">● Active</span>
+              </div>
+              <div class="chat-reasoning-badge"><div class="reasoning-dot"></div>Reasoning ON</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-system-msg" data-delay="0">
+                <span class="chat-system-text">PPV sent · $9 · Unopened</span>
+              </div>
+              <div class="chat-bubble ai" data-delay="1800">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">Hey, you've had that sitting unopened for a while 👀 I made it with you in mind, don't let it go to waste.</div>
+              </div>
+              <div class="chat-bubble fan" data-delay="4000">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">Send it for free...</div>
+              </div>
+              <div class="chat-bubble ai" data-delay="6000">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">I like that energy lol. But free things don't hit the same, trust me. $9 and it's yours.</div>
+              </div>
+              <div class="chat-bubble fan" data-delay="8200">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">Not convinced...</div>
+              </div>
+              <div class="chat-bubble ai" data-delay="10200">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">See that's exactly why you're gonna end up opening it 🔥 I don't chase. One click and you'll get it.</div>
+              </div>
+              <div class="chat-bubble fan" data-delay="12500">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">Mmm ok 😏</div>
+              </div>
+              <div class="chat-system-msg" data-delay="14000">
+                <span class="chat-system-text">🔓 Fan unlocked · $9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- Feature 3: Follow-Up Persistence ---- -->
+      <div class="feature-scene" data-scene="3">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 03</span>
+          <h3 class="feature-title">Follow-Up Persistence</h3>
+          <p class="feature-headline">When your fan ghosts, Calypso reels them in. Three messages deep.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span>Escalating follow-up sequence, flirty → emotional → light urgency</li>
+            <li><span class="feature-bullet-dot"></span>Never abandons an unopened PPV. Human chatters give up after one try.</li>
+            <li><span class="feature-bullet-dot"></span>Never sounds desperate. Each message crafted for the fan's history.</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="chat-mockup">
+            <div class="chat-header">
+              <div class="chat-avatar">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M1.5 12.5c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="chat-header-name">@Anonymous 3</span>
+                <span class="chat-header-status">● Active</span>
+              </div>
+              <div class="chat-reasoning-badge"><div class="reasoning-dot"></div>Reasoning ON</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-system-msg" data-delay="0"><span class="chat-system-text">PPV sent · $16 · Unopened for 4 hours</span></div>
+              <div class="chat-bubble ai" data-delay="1800">
+                <div class="chat-bubble-sender">Calypso · Follow-up 1</div>
+                <div class="chat-bubble-text">Hey, noticed you haven't opened my message yet 👀 I sent something I really think you'll like...</div>
+              </div>
+              <div class="chat-system-msg" data-delay="4000"><span class="chat-system-text">Still no reply · 8 hours later</span></div>
+              <div class="chat-bubble ai" data-delay="6000">
+                <div class="chat-bubble-sender">Calypso · Follow-up 2</div>
+                <div class="chat-bubble-text">Still thinking? No pressure... but I saved this one specifically for you. Once it expires it's gone for good 💛</div>
+              </div>
+              <div class="chat-system-msg" data-delay="8200"><span class="chat-system-text">24 hours · Final follow-up</span></div>
+              <div class="chat-bubble ai" data-delay="10200">
+                <div class="chat-bubble-sender">Calypso · Follow-up 3</div>
+                <div class="chat-bubble-text">Last chance, this one goes into the vault tonight. Just wanted you to have first access 🤍</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- Feature 4: Emotional Engagement ---- -->
+      <div class="feature-scene reverse" data-scene="4">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 04</span>
+          <h3 class="feature-title">Emotional Engagement</h3>
+          <p class="feature-headline">Calypso doesn't just sell. It builds connection. Hours of real conversation.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span>Genuine conversation about the fan's interests, not just upsells</li>
+            <li><span class="feature-bullet-dot"></span>Builds emotional intimacy before monetizing, higher LTV per fan</li>
+            <li><span class="feature-bullet-dot"></span>Human chatters manage 12 chats at once. Calypso gives 100% to each.</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="chat-mockup">
+            <div class="chat-header">
+              <div class="chat-avatar">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M1.5 12.5c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="chat-header-name">@Anonymous 4</span>
+                <span class="chat-header-status">● Active</span>
+              </div>
+              <div class="chat-reasoning-badge"><div class="reasoning-dot"></div>Reasoning ON</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-bubble fan" data-delay="0">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">What have you been watching lately?</div>
+              </div>
+              <div class="chat-bubble ai" data-delay="1800">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">Ok don't laugh but I've been completely obsessed with Peaky Blinders... there's something about Tommy Shelby that just gets me 😭</div>
+              </div>
+              <div class="chat-bubble fan" data-delay="4000">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">Omg same!! I'm on season 3 right now</div>
+              </div>
+              <div class="chat-bubble ai" data-delay="6000">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">Season 3!! You're right at the good part. Are you team Grace or team May?</div>
+              </div>
+              <div class="chat-bubble fan" data-delay="8200">
+                <div class="chat-bubble-sender">Fan</div>
+                <div class="chat-bubble-text">Team Grace obviously 😭</div>
+              </div>
+              <div class="chat-bubble ai" data-delay="10200">
+                <div class="chat-bubble-sender">Calypso</div>
+                <div class="chat-bubble-text">Right answer 💛 She's the only one who actually saw him. Not the gangster, HIM. This conversation has been going for 30 min and I don't want it to stop...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- Feature 5: Persistent Memory ---- -->
+      <div class="feature-scene" data-scene="5">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 05</span>
+          <h3 class="feature-title">Persistent Memory</h3>
+          <p class="feature-headline">Calypso remembers everything your model said. And everything every fan told her. Forever.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span><span><span style="color:var(--color-text);">Calypso Lore</span>, every detail the model shared, kept consistent across every fan, every conversation</span></li>
+            <li><span class="feature-bullet-dot"></span><span><span style="color:var(--color-text);">Fan Notes</span>, every detail a fan shared, so Calypso never asks the same question twice</span></li>
+            <li><span class="feature-bullet-dot"></span>No context loss. No continuity breaks. The conversation feels real because it never forgets.</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="memory-panel">
+            <div class="memory-panel-header">
+              <span>📋</span>Fan profile, <span class="mem-fan">Vegas708569</span>
+            </div>
+            <div class="memory-section">
+              <div class="memory-section-title">✦ Calypso Lore</div>
+              <div class="memory-item" data-delay="200">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Favorite show:</strong> Peaky Blinders. Team Grace. Mentioned in 3 conversations.</p>
+              </div>
+              <div class="memory-item" data-delay="500">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Model's stated job:</strong> Yoga instructor. Told to fan on session 1, must stay consistent.</p>
+              </div>
+              <div class="memory-item" data-delay="800">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Doesn't like:</strong> Horror movies. Fan asked once, locked.</p>
+              </div>
+            </div>
+            <div class="memory-section">
+              <div class="memory-section-title">✦ Fan Notes</div>
+              <div class="memory-item" data-delay="1100">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Total spent:</strong> $396.80 across 12 sessions. High-value fan.</p>
+              </div>
+              <div class="memory-item" data-delay="1400">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Location:</strong> Las Vegas. Uses references in conversation naturally.</p>
+              </div>
+              <div class="memory-item" data-delay="1700">
+                <div class="memory-dot"></div>
+                <p class="memory-item-text"><strong>Best PPV window:</strong> 9–11pm. Conversion rate: 67% in that window.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- Feature 6: Time Waster Conversion ---- -->
+      <div class="feature-scene reverse" data-scene="6">
+        <div class="feature-text">
+          <span class="feature-badge">Feature 06</span>
+          <h3 class="feature-title">Time Waster Conversion</h3>
+          <p class="feature-headline">Human chatters skip time wasters. Calypso doesn't. So Calypso converts them.</p>
+          <ul class="feature-bullets">
+            <li><span class="feature-bullet-dot"></span>Calypso gives 100% attention to every chat, including the ones humans abandon</li>
+            <li><span class="feature-bullet-dot"></span>That's why Calypso converts at ~25%, more than 3x the human average (~8%)</li>
+            <li><span class="feature-bullet-dot"></span>Every fan is a potential buyer until proven otherwise. Calypso never decides otherwise.</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="conversion-visual">
+            <p class="conversion-title">Fan Conversion Rate</p>
+            <div class="conversion-bar-row">
+              <div class="conversion-bar-label"><span>Calypso (AI)</span><strong>~25%</strong></div>
+              <div class="conversion-bar-track"><div class="conversion-bar-fill calypso" id="bar-calypso"></div></div>
+            </div>
+            <div class="conversion-bar-row">
+              <div class="conversion-bar-label"><span>Human chatters</span><strong style="color:var(--color-text-dim);">~8%</strong></div>
+              <div class="conversion-bar-track"><div class="conversion-bar-fill human" id="bar-human"></div></div>
+            </div>
+            <div class="conversion-bar-row" style="margin-top:16px;">
+              <div class="conversion-bar-label"><span>Calypso attention per fan</span><strong>100%</strong></div>
+              <div class="conversion-bar-track"><div class="conversion-bar-fill calypso" id="bar-attention-calypso"></div></div>
+            </div>
+            <div class="conversion-bar-row">
+              <div class="conversion-bar-label"><span>Human chatter (12 simultaneous)</span><strong style="color:var(--color-text-dim);">~8%</strong></div>
+              <div class="conversion-bar-track"><div class="conversion-bar-fill human" id="bar-attention-human"></div></div>
+            </div>
+            <p class="conversion-note">Based on beta data across 60+ active accounts vs. prior human-chatter baseline.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       PLUS THE BASICS
+  ============================================ -->
+  <section class="plus-basics">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">Plus the basics</span>
+        <h2 class="section-title">Everything else you'd expect. Already included.</h2>
+        <p class="section-desc">The CRM is free. Forever. No seat fees, no usage caps, no upgrades required.</p>
+      </div>
+      <div class="plus-basics-grid">
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">📥</div>
+          <div class="plus-basics-name">Master Inbox</div>
+          <p class="plus-basics-desc">Unified view across every connected account. See what Calypso is doing on all of them, at once.</p>
+        </div>
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">🤝</div>
+          <div class="plus-basics-name">One-click Take Over</div>
+          <p class="plus-basics-desc">Pause Calypso on any account and jump in manually whenever you want. One click, instant.</p>
+        </div>
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">🗄️</div>
+          <div class="plus-basics-name">Content Vault</div>
+          <p class="plus-basics-desc">All content organized with per-piece sales stats. Know what converts, what doesn't.</p>
+        </div>
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">🔗</div>
+          <div class="plus-basics-name">Tracking Links</div>
+          <p class="plus-basics-desc">Full marketing attribution. Know which campaign brought each fan, what they've spent.</p>
+        </div>
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">🎯</div>
+          <div class="plus-basics-name">Smart Lists</div>
+          <p class="plus-basics-desc">Dynamic fan segments, high spenders, ghosts, re-engagement targets. Updates automatically.</p>
+        </div>
+        <div class="plus-basics-item">
+          <div class="plus-basics-icon">📊</div>
+          <div class="plus-basics-name">Analytics Dashboards</div>
+          <p class="plus-basics-desc">Revenue, fan LTV, PPV conversion rates, AI performance by account. Everything in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       VS COMPETITORS
+  ============================================ -->
+  <section class="vs-competitors">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">vs. the alternatives</span>
+        <h2 class="section-title">You've tried the others.<br/>Here's the difference.</h2>
+      </div>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <div class="vs-block them"><span class="vs-block-label">Legacy CRM tools</span><p class="vs-block-text">Built years ago for human chatting teams. AI was added after the fact. The whole system is optimized for the wrong workflow.</p></div>
+          <div class="vs-divider"><span class="vs-chip">VS</span></div>
+          <div class="vs-block us"><span class="vs-block-label">Venuz</span><p class="vs-block-text">Built AI-first from day one. The CRM exists to wrap Calypso, not the other way around. Every feature exists to make Calypso sell better.</p></div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-block them"><span class="vs-block-label">Other AI chatting tools</span><p class="vs-block-text">AI chatting tools exist. But none of them move revenue. Quality is the difference between running a script and running a sale.</p></div>
+          <div class="vs-divider"><span class="vs-chip">VS</span></div>
+          <div class="vs-block us"><span class="vs-block-label">Venuz</span><p class="vs-block-text">The only AI chatting platform that has consistently increased revenue on 100% of active accounts. Not claims, beta data.</p></div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-block them"><span class="vs-block-label">Hiring more chatters</span><p class="vs-block-text">More chatters means more management, more training, more turnover, more HR. Costs scale linearly with accounts.</p></div>
+          <div class="vs-divider"><span class="vs-chip">VS</span></div>
+          <div class="vs-block us"><span class="vs-block-label">Venuz</span><p class="vs-block-text">Add an account. Calypso chats it. Costs stay flat at 5% of what the AI earns you. Scale 10x without adding a single hire.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COMPARISON TABLE
+  ============================================ -->
+  <section class="comparison">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">Head to head</span>
+        <h2 class="section-title">The numbers side by side.</h2>
+      </div>
+      <p class="comparison-note">Data based on beta accounts using Calypso vs. their prior human-chatter baseline.</p>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Human Chatters</th>
+              <th>Calypso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Chatting cost</td><td>15–25% of revenue</td><td>5% of AI sales</td></tr>
+            <tr><td>Revenue change after switch</td><td>Baseline</td><td>+30% to +300%</td></tr>
+            <tr><td>PPV conversion rate</td><td>~10%</td><td>~20%</td></tr>
+            <tr><td>Avg. response time</td><td>~2 minutes</td><td>~35 seconds</td></tr>
+            <tr><td>Coverage</td><td>3 shifts to coordinate</td><td>24/7, native</td></tr>
+            <tr><td>Time to performance</td><td>2–3 weeks per hire</td><td>Day 1</td></tr>
+            <tr><td>Quality consistency</td><td>Varies by chatter &amp; day</td><td>Uniform, always</td></tr>
+            <tr><td>Explainable decisions</td><td><span class="cross">✗</span> "Don't remember why"</td><td><span class="check">✓</span> Every message logged</td></tr>
+            <tr><td>Cost to scale</td><td>Linear with headcount</td><td>Flat 5%</td></tr>
+            <tr><td>Cost when nothing sells</td><td>Full payroll</td><td><span class="check">✓</span> $0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRICING + CALCULATOR  (#pricing)
+  ============================================ -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">Pricing</span>
+        <h2 class="section-title">One number. No surprises.</h2>
+        <p class="section-desc">We only make money when you make money.</p>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-price">5%</div>
+        <p class="pricing-price-sub">Of net AI-generated sales. That's it.</p>
+        <ul class="pricing-features">
+          <li>The CRM is free. Forever.</li>
+          <li>No setup fee. No per-account fee. No per-user fee.</li>
+          <li>Cancel any time. No contracts, no lock-in.</li>
+          <li>If Calypso doesn't sell, you pay $0.</li>
+        </ul>
+        <p class="pricing-industry-note">Industry standard: 15–25% of revenue to your chatter team + management overhead.<br/>With Calypso, you keep 95 cents of every dollar.</p>
+        <a href="#" class="btn-hero" style="font-size:15px;">
+          Request Access
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="#09090B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="pricing-calculator">
+        <p class="calc-eyebrow">See your savings</p>
+        <div class="calc-revenue-display" id="calc-revenue">$50,000 / mo</div>
+        <input type="range" class="calc-slider" id="calc-slider" min="5000" max="500000" step="5000" value="85000" />
+        <div class="calc-results">
+          <div class="calc-row">
+            <span class="calc-row-label">Your cost with Calypso</span>
+            <span class="calc-row-value" id="calc-calypso-cost">$2,500</span>
+          </div>
+          <div class="calc-row">
+            <span class="calc-row-label">Equivalent chatter team (15–25%)</span>
+            <span class="calc-row-value" id="calc-human-cost">$7,500 – $12,500</span>
+          </div>
+          <div class="calc-row savings">
+            <span class="calc-row-label">You save every month</span>
+            <span class="calc-row-value" id="calc-savings">$5,000 – $10,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SOCIAL PROOF
+  ============================================ -->
+  <section class="social-proof">
+    <div class="container">
+      <div class="social-proof-grid">
+        <div>
+          <div class="testimonial-quote">We switched from a full chatter team to Calypso in two weeks. Revenue went up. Stress went to zero. I genuinely don't understand why we waited so long.</div>
+          <p class="testimonial-attr"> Agency owner · North America · 12 active accounts</p>
+        </div>
+        <div class="trust-bar">
+          <div class="trust-item"><span class="trust-item-icon">📈</span><span class="trust-item-text">100% of agencies saw revenue growth after activating Calypso</span></div>
+          <div class="trust-item"><span class="trust-item-icon">🔒</span><span class="trust-item-text">Zero agency churn during the entire beta period</span></div>
+          <div class="trust-item"><span class="trust-item-icon">⚡</span><span class="trust-item-text">Live since early 2026 · 105+ accounts active right now</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FAQ  (#faq)
+  ============================================ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Your objections, answered.</h2>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question">Won't this get my accounts banned?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Calypso chats through OnlyFans' existing messaging system, it doesn't use any third-party automation that violates ToS. It's the same as having a team member chat on your behalf. We've run 105+ accounts through the entire beta period with zero bans.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How is this different from the AI in Infloww or Supercreator?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Those tools were built for human chatter workflows and AI was bolted on later. Venuz was built AI-first, the entire system is designed around how Calypso thinks and decides. No other platform has shown +30–300% revenue growth across 100% of accounts.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can Calypso handle whales without losing them?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. Persistent Memory means Calypso knows every spending history, personal detail, and conversation thread for each fan. For high-value fans, Calypso adjusts tone, pacing, and PPV pricing based on their full behavioral history, without ever taking a day off.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">My chatters know my models' voices. Can Calypso match them?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Calypso learns each model's voice, personality, backstory, and consistent facts through Calypso Lore, a persistent memory layer. Every detail stays consistent across every fan conversation, forever. No continuity breaks.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I keep some chatters and use Calypso for the rest?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. One-click Take Over lets you pause Calypso on any account and jump in manually whenever you want. Some agencies run Calypso on lower-priority accounts and their best chatter on whales, then flip Calypso on when the chatter is offline.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What if Calypso says something off-brand?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Every message is logged with its full reasoning, so you can audit exactly what it said and why at any time. Calypso Lore acts as the brand guardrail. Out-of-character patterns are flagged in the dashboard.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How fast can I get set up?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">15 minutes to connect your first account. Calypso starts chatting the same day. Most agencies are fully running within 48 hours. Compare that to the 2–3 weeks it takes to hire and train a chatter.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I cancel any time?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. No contracts, no cancellation fee. You pay 5% on what Calypso earns you, if you stop, you stop paying. None of our beta agencies have left, but that's their choice, not a contractual lock-in.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Where does my data live?<svg class="faq-chevron" viewBox="0 0 18 18" fill="none"><path d="M4 6.5L9 11.5L14 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Your data lives on encrypted infrastructure and is never shared with third parties. Fan conversation data is isolated per agency, your fans' data never trains any shared model.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       KNOWLEDGE HUB
+  ============================================ -->
+  <section class="knowledge-hub">
+    <div class="container">
+      <div class="section-header-centered">
+        <span class="section-eyebrow">Knowledge Hub</span>
+        <h2 class="section-title">Learn how to scale your agency.</h2>
+        <p class="section-desc">Guides, case studies, and best practices, written for OF agency owners.</p>
+      </div>
+      <div class="knowledge-grid">
+        <a href="/knowledge/replace-chatter-team-with-ai" class="knowledge-card">
+          <div class="knowledge-card-thumb">🤖</div>
+          <div class="knowledge-card-body">
+            <span class="knowledge-tag">Getting Started</span>
+            <h3 class="knowledge-card-title">How to replace your chatter team with AI without losing revenue</h3>
+            <p class="knowledge-card-excerpt">A step-by-step transition guide for agency owners running 5–50 accounts.</p>
+            <p class="knowledge-card-meta">8 min read</p>
+          </div>
+        </a>
+        <a href="/knowledge/ppv-conversion-rate-ai" class="knowledge-card">
+          <div class="knowledge-card-thumb">📈</div>
+          <div class="knowledge-card-body">
+            <span class="knowledge-tag">AI Best Practices</span>
+            <h3 class="knowledge-card-title">Why Calypso converts PPV at 2x the human average</h3>
+            <p class="knowledge-card-excerpt">Breaking down the three behaviors that explain the conversion gap: attention, persistence, and memory.</p>
+            <p class="knowledge-card-meta">6 min read</p>
+          </div>
+        </a>
+        <a href="/knowledge/of-agency-scaling-2026" class="knowledge-card">
+          <div class="knowledge-card-thumb">🚀</div>
+          <div class="knowledge-card-body">
+            <span class="knowledge-tag">Agency Scaling</span>
+            <h3 class="knowledge-card-title">Scaling an OF agency from 10 to 100 accounts: what breaks first</h3>
+            <p class="knowledge-card-excerpt">The hidden bottlenecks most agency owners don't see until they're already in them.</p>
+            <p class="knowledge-card-meta">10 min read</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FINAL CTA
+  ============================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 class="final-cta-title">Ready to replace your chatter team?</h2>
+      <p class="final-cta-sub">Setup takes 15 minutes. Calypso starts selling the same day.</p>
+      <a href="#" class="btn-hero" style="font-size:16px; padding:15px 36px;">
+        Request Access
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M8.5 3.5L13 8L8.5 12.5" stroke="#09090B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 6V10L8 14L2 10V6L8 2Z" fill="#09090B"/></svg>
+          </div>
+          <span class="footer-logo-name">Venuz</span>
+        </a>
+        <p class="footer-copy">© 2026 Venuz. All rights reserved.</p>
+        <nav class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="https://app.venuz.ai">Log In</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript, cargar al final del body -->
+  <script>
+    // Language selector
+    (function () {
+      const selector = document.getElementById('lang-selector');
+      const btn      = document.getElementById('lang-btn');
+      if (!selector || !btn) return;
+
+      // Toggle dropdown
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = selector.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+
+      // Select option
+      selector.querySelectorAll('.lang-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          // Update button label
+          btn.querySelector('.lang-flag').textContent = opt.dataset.flag;
+          btn.querySelector('.lang-code').textContent  = opt.dataset.code;
+          // Mark active
+          selector.querySelectorAll('.lang-option').forEach(function (o) { o.classList.remove('active'); });
+          opt.classList.add('active');
+          // Close
+          selector.classList.remove('open');
+          btn.setAttribute('aria-expanded', false);
+        });
+      });
+
+      // Close on outside click
+      document.addEventListener('click', function () {
+        selector.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    })();
+  </script>
+  <script>
+(function () {
+
+  var FAN   = '@tee';
+  var BADGE = 'time_waster';
+
+  /* ── Secuencia de pasos ───────────────────────────────────────────────
+     delay = ms DESPUES del paso anterior (acumulativo al ejecutar)       */
+  var SEQ = [
+    { t:'fan',    tx:'Yeah',                                                                                                                                                              ts:'9:32 AM', dl:1000 },
+    { t:'reason', tx:'8-day gap, not worth continuing from the last session. He is a time_waster: I need to find his angle and sell fast, without investing in paragraphs unless I have a clear sales path.',                                                                                          dl:3000 },
+    { t:'ai',     tx:'Wow, you disappear for a week and all I get is a " yeah " 😂 I see how this is',                                                                  ts:'9:32 AM', dl:6500 },
+    { t:'ai',     tx:'Are you actually here now or just passing through?',                                                                                                          ts:'9:33 AM', dl:5500 },
+    { t:'fan',    tx:'I\'m here 😅',                                                                                                                                           ts:'9:34 AM', dl:6000 },
+    { t:'reason', tx:'Re-engagement phase. I\'ll test commitment with an open question about what he\'s been up to ( This shows I\'m invested )',                                 dl:3000 },
+    { t:'ai',     tx:'What have you been up to? Still gaming all night?',                                                                                         ts:'9:35 AM', dl:6500 },
+    { t:'fan',    tx:'Heh yeah',                                                                                                                                                           ts:'9:37 AM', dl:6000 },
+    { t:'reason', tx:'Still short responses, I\'ll reference his line from the last session to start warming things up.',                                         dl:3000 },
+    { t:'ai',     tx:'You know, for someone who told me they missed me last week, you\'re being awfully quiet lol',                                                               ts:'9:37 AM', dl:6500 },
+    { t:'fan',    tx:'My bad, still here 😏',                                                                                                                      ts:'9:38 AM', dl:6500 },
+    { t:'reason', tx:'He came back but still short replies, I sense some purchase intent since he engages when guided. Pivot to pending content, if he doesn\'t bite, I close with FOMO.',                                                                                                           dl:3000 },
+    { t:'ai',     tx:'Hey... I had a very long day thinking about you 😏 are you going to let me show you what I recorded or just sit there doing nothing?',                 ts:'9:38 AM', dl:6500 },
+    { t:'fan',    tx:'Yes!',                                                                                                                                                             ts:'9:39 AM', dl:5500 },
+    { t:'fan',    tx:'Just be careful... 😏',                                                                                                                                  ts:'9:39 AM', dl:4500 },
+    { t:'reason', tx:'I\'ll tease him directly and pivot to content, if he doesn\'t buy, I close with FOMO.',                                                                            dl:2800 },
+    { t:'ppv',    price:9,  cap:'Something I recorded just thinking about you... don\'t you dare show this to anyone 🙊',                                                                           ts:'9:39 AM', id:'ppv-9',  dl:6500 },
+    { t:'reason', tx:'He\'s co-creating the fantasy, I\'ll play with that, raise the tension and push the unopened PPV.',                                                            dl:3000 },
+    { t:'ai',     tx:'You\'re playing it cool but you still haven\'t seen what I sent you... 👀',                                                                       ts:'9:40 AM', dl:6500 },
+    { t:'buy',    id:'ppv-9',  amt:9,                                                                                                                                                                dl:10000 },
+    { t:'fan',    tx:'Ohhhhh damn',                                                                                                                                                     ts:'9:41 AM', dl:3000 },
+    { t:'reason', tx:'He bought the PPV, I have his real attention so I\'ll keep the mood alive and push to the next level before the heat drops.',                       dl:3000 },
+    { t:'ai',     tx:'You know exactly what comes next 😏 are you ready for that?',                                                                                 ts:'9:41 AM', dl:6500 },
+    { t:'fan',    tx:'Not gonna lie, I might not last 😅',                                                                                                                ts:'9:42 AM', dl:6500 },
+    { t:'reason', tx:'He warned he can\'t hold back, I need to slow him down since the sequence isn\'t done yet... I\'ll do it while keeping him on the edge.',                                            dl:3000 },
+    { t:'ai',     tx:'Nahhh not yet, stay a little longer with me 😳',                                                                                                        ts:'9:42 AM', dl:6500 },
+    { t:'fan',    tx:'Uh oh',                                                                                                                                                           ts:'9:43 AM', dl:5500 },
+    { t:'reason', tx:'On the edge and playing " Uh oh " is a signal of implicit complicity. Sending the $25 PPV now while the momentum holds.',                                            dl:3000 },
+    { t:'ppv',    price:25, cap:'What happens when I can\'t hold back anymore... 😡',                                                                                               ts:'9:43 AM', id:'ppv-25', dl:6500 },
+    { t:'reason', tx:'PPV pending, no response. Applying first Follow Up.',                                                                                                       dl:7000 },
+    { t:'ai',     tx:'Open it I promise it\'s worth it 🙈',                                                                                                                   ts:'9:44 AM', dl:3000 },
+    { t:'buy',    id:'ppv-25', amt:25,                                                                                                                                                               dl:7000 },
+    { t:'reason', tx:'PPV purchased, needs a warm-up exchange to stay in the scene before the next drop.',                                                  dl:3000 },
+    { t:'ai',     tx:'You saw it didn\'t you? I knew it would hook you...🥰',                                                                                                    ts:'9:45 AM', dl:6500 },
+    { t:'end',                                                                                                                                                                                       dl:5000 }
+  ];
+
+  var timers = [];
+
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+
+  function el(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html;
+    return d.firstChild;
+  }
+
+  function append(body, node) {
+    body.appendChild(node);
+    setTimeout(function () {
+      node.classList.add('show');
+      body.scrollTop = body.scrollHeight;
+    }, 40);
+  }
+
+  /* ── Builders ─────────────────────────────────────────────────────── */
+  function bFan(s) {
+    return el(
+      '<div class="cl-item chat-msg chat-msg-fan">' +
+        '<div class="msg-bubble msg-bubble-fan">' + s.tx + '</div>' +
+        '<div class="msg-meta">' + FAN + ' · ' + s.ts + '</div>' +
+      '</div>'
+    );
+  }
+
+  function bAI(s) {
+    return el(
+      '<div class="cl-item chat-msg chat-msg-ai">' +
+        '<div class="msg-bubble msg-bubble-ai">' + s.tx + '</div>' +
+        '<div class="msg-meta">Calypso · ' + s.ts + '</div>' +
+      '</div>'
+    );
+  }
+
+  function bReason(s) {
+    return el(
+      '<div class="cl-item reasoning-block">' +
+        '<div class="reasoning-header"><span class="reasoning-dot-pulse"></span>AI Reasoning</div>' +
+        '<div class="reasoning-text">' + s.tx + '</div>' +
+      '</div>'
+    );
+  }
+
+  function bPPV(s) {
+    return el(
+      '<div class="cl-item ppv-wrap">' +
+        '<div class="ppv-card" id="' + s.id + '">' +
+          '<div class="ppv-media">' +
+            '<div class="ppv-media-blur"></div>' +
+            '<div class="ppv-lock">' +
+              '<div class="ppv-lock-icon">🔒</div>' +
+              '<div class="ppv-price-badge">$' + s.price + ' PPV</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ppv-footer">' +
+            '<span class="ppv-caption">' + s.cap + '</span>' +
+            '<span class="ppv-action">Lock</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ppv-meta">Calypso · ' + s.ts + '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ── Toast ────────────────────────────────────────────────────────── */
+  function showToast(amt) {
+    var toast = document.getElementById('ppv-toast');
+    var amtEl = document.getElementById('toast-amount');
+    if (!toast) return;
+    if (amtEl) amtEl.textContent = '$' + amt;
+    toast.classList.remove('hide');
+    toast.classList.add('show');
+    timers.push(setTimeout(function () {
+      toast.classList.add('hide');
+      timers.push(setTimeout(function () {
+        toast.classList.remove('show', 'hide');
+      }, 400));
+    }, 3200));
+  }
+
+  /* ── Run sequence ─────────────────────────────────────────────────── */
+  function run(body) {
+    var spd = SPEEDS[speedIdx];
+    var cum = 0;
+    SEQ.forEach(function (s) {
+      cum += Math.round(s.dl / spd);
+      (function (step, delay) {
+        timers.push(setTimeout(function () {
+          if (step.t === 'fan')    append(body, bFan(step));
+          else if (step.t === 'ai')     append(body, bAI(step));
+          else if (step.t === 'reason') append(body, bReason(step));
+          else if (step.t === 'ppv')    append(body, bPPV(step));
+          else if (step.t === 'buy') {
+            var card = document.getElementById(step.id);
+            if (card) {
+            card.classList.add('purchased');
+            var ico = card.querySelector('.ppv-lock-icon');
+            if (ico) ico.textContent = '🔓';
+            var act = card.querySelector('.ppv-action');
+            if (act) act.textContent = 'Unlocked';
+          }
+          showToast(step.amt);
+          } else if (step.t === 'end') {
+            body.querySelectorAll('.cl-item').forEach(function (n) { n.classList.add('hide'); });
+            timers.push(setTimeout(function () {
+              clearAll();
+              body.innerHTML = '';
+              run(body);
+            }, 900));
+          }
+        }, delay));
+      })(s, cum);
+    });
+  }
+
+  /* ── Init ─────────────────────────────────────────────────────────── */
+  var body  = document.getElementById('loop-body');
+  var badge = document.getElementById('loop-badge');
+  var name  = document.getElementById('loop-fan-name');
+  var speedBtn = document.getElementById('loop-speed-btn');
+  if (!body) return;
+  if (badge) badge.textContent = BADGE;
+  if (name)  name.textContent  = FAN;
+
+  var SPEEDS = [1, 2, 3];
+  var speedIdx = 0;
+
+  if (speedBtn) {
+    speedBtn.addEventListener('click', function () {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      speedBtn.textContent = 'x' + SPEEDS[speedIdx];
+      clearAll();
+      body.innerHTML = '';
+      run(body);
+    });
+  }
+
+  run(body);
+
+})();
+</script>
+  <script src="js/counter.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/faq.js"></script>
+
+</body>
+</html>

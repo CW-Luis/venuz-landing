@@ -1,0 +1,32 @@
+/* ============================================
+   PLUS THE BASICS
+============================================ */
+.plus-basics {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+}
+.plus-basics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--color-border-soft);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: 48px;
+}
+.plus-basics-item { background: var(--color-bg-card); padding: 28px 24px; text-align: center; }
+.plus-basics-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(245,197,24,0.08);
+  border: 1px solid rgba(245,197,24,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 16px;
+}
+.plus-basics-name  { font-size: 15px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+.plus-basics-desc  { font-size: 13px; color: var(--color-text-muted); line-height: 1.6; }

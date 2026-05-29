@@ -1,0 +1,53 @@
+/* ============================================
+   SOCIAL PROOF — Quote + Trust Bar
+============================================ */
+.social-proof {
+  padding: var(--section-gap) 0;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+}
+.social-proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.testimonial-quote {
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.45;
+  letter-spacing: -0.3px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.testimonial-quote::before {
+  content: '"';
+  display: inline;
+  font-size: 1.1em;
+  color: var(--color-accent);
+  font-weight: 800;
+  margin-right: 2px;
+}
+.testimonial-quote::after {
+  content: '"';
+  display: inline;
+  font-size: 1.1em;
+  color: var(--color-accent);
+  font-weight: 800;
+  margin-left: 2px;
+}
+.testimonial-attr { font-size: 13px; color: var(--color-text-dim); text-align: center; }
+
+.trust-bar { display: flex; flex-direction: column; gap: 12px; }
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.trust-item-icon { font-size: 22px; flex-shrink: 0; }
+.trust-item-text { font-size: 14px; color: var(--color-text); font-weight: 500; line-height: 1.4; }

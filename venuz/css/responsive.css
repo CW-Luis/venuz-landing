@@ -1,0 +1,57 @@
+/* ============================================
+   RESPONSIVE — Media Queries
+   Todos los breakpoints en un solo lugar.
+============================================ */
+
+/* ---- Tablet wide (≤ 1024px) ---- */
+@media (max-width: 1024px) {
+  .vs-grid { grid-template-columns: 1fr; }
+  .knowledge-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Tablet (≤ 900px) ---- */
+@media (max-width: 900px) {
+  .pain-points-grid,
+  .social-proof-grid { grid-template-columns: 1fr; }
+
+  .feature-scene {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-bottom: 80px;
+  }
+  .feature-scene.reverse .feature-visual { order: 0; }
+  .plus-basics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Mobile (≤ 768px) ---- */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar-links { display: none; }
+  .navbar-login  { display: none; }
+
+  /* Hero */
+  .hero-title    { font-size: 40px; letter-spacing: -1px; }
+  .hero-subtitle { font-size: 16px; }
+  .reasoning-panel { display: none; }
+
+  /* Stats */
+  .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-top: 1px solid var(--color-border-soft); }
+  .stat-item:nth-child(4) { border-right: none; border-top: 1px solid var(--color-border-soft); }
+
+  /* Misc */
+  .plus-basics-grid  { grid-template-columns: 1fr; }
+  .knowledge-grid    { grid-template-columns: 1fr; }
+  .pricing-card,
+  .pricing-calculator { padding: 28px 24px; }
+}
+
+/* ---- Small mobile (≤ 480px) ---- */
+@media (max-width: 480px) {
+  .hero { padding-top: 120px; }
+  .btn-hero, .btn-secondary { width: 100%; justify-content: center; }
+  .hero-cta-group { flex-direction: column; }
+  .calypso-mini-stats { gap: 20px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}

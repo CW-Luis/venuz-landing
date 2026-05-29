@@ -1,0 +1,118 @@
+/* ============================================
+   PRICING — Card + Calculator
+============================================ */
+#pricing { padding: var(--section-gap) 0; }
+
+/* Pricing card */
+.pricing-card {
+  max-width: 600px;
+  margin: 48px auto 0;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+.pricing-price {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.pricing-price-sub { font-size: 16px; color: var(--color-text-muted); margin-bottom: 32px; }
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 24px 0;
+}
+.pricing-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--color-text);
+}
+.pricing-features li::before { content: '✓'; color: var(--color-accent); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.pricing-industry-note { font-size: 13px; color: var(--color-text-dim); margin-bottom: 24px; line-height: 1.6; }
+
+/* Interactive calculator */
+.pricing-calculator {
+  max-width: 600px;
+  margin: 32px auto 0;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 40px;
+}
+.calc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  margin-bottom: 6px;
+}
+.calc-revenue-display {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.calc-slider {
+  width: 100%;
+  appearance: none;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 28px;
+  cursor: pointer;
+}
+.calc-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(245,197,24,0.15);
+}
+.calc-slider::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: none;
+}
+.calc-results { display: flex; flex-direction: column; }
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-row-label { font-size: 14px; color: var(--color-text-muted); }
+.calc-row-value { font-size: 15px; font-weight: 700; color: var(--color-text); }
+.calc-row.savings .calc-row-label { font-size: 15px; font-weight: 600; color: var(--color-text); }
+.calc-row.savings .calc-row-value { color: var(--color-accent); font-size: 20px; }
